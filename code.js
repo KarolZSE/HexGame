@@ -5,19 +5,24 @@ function Pythagoras(a, b) {
     return Math.sqrt(Math.pow(a, 2) + Math.pow(b, 2));
 }
 
-function DrawHexagon() {
-    Context.moveTo(100, 0);
-    Context.lineTo(Pythagoras(50, 100) + 100, 0);
-    Context.lineTo(Pythagoras(50, 100) + 150, 100);
-    Context.lineTo(Pythagoras(50, 100) + 100, 200);
-    Context.lineTo(100, 200);
-    Context.lineTo(50, 100);
-    Context.lineTo(100, 0);
+function DrawHexagon(width, height) {
+    Context.moveTo(width, height * width);
+    Context.lineTo(Pythagoras(width / 2, width) + width, height * width);
+    Context.lineTo(Pythagoras(width / 2, width) + width * 1.5, (height * width) + width);
+    Context.lineTo(Pythagoras(width / 2, width) + width, (height * width) + width * 2);
+    Context.lineTo(width, (height * width) + width * 2);
+    Context.lineTo(width / 2, (height * width) + width);
+    Context.lineTo(width, height * width);
     Context.stroke();
 }
 
-DrawHexagon();
+function DrawGrid() {
+    for (let y = 0; y < 4; y++) {
+        DrawHexagon(100, y * 2);
+    }
+}
 
+DrawGrid();
 /*
 Context.moveTo(100, 0);
 Context.lineTo(200, 0);
